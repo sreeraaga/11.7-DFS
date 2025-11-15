@@ -1,0 +1,177 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0d1117;
+  color: white;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* TOP MENU */
+.top-menu {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  z-index: 200;
+}
+
+.top-menu button {
+  background: #1f6feb;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.top-menu button:hover {
+  background: #58a6ff;
+}
+
+/* CONTROLS */
+.controls {
+  margin: 60px 20px 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.controls input,
+.controls select,
+.controls button {
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+}
+
+.status {
+  margin-left: 8px;
+  color: #9aa4b2;
+  font-size: 14px;
+}
+
+/* SPLIT SCREEN */
+.main {
+  display: flex;
+  height: calc(100vh - 150px);
+  gap: 12px;
+  padding: 10px 12px 20px 12px;
+  box-sizing: border-box;
+}
+
+.left {
+  flex: 1;
+}
+
+.right {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  max-height: calc(100vh - 160px);
+}
+
+/* GRAPH */
+#graph {
+  width: 100%;
+  height: 100%;
+  background: #0f1720;
+  border: 2px solid #30363d;
+  border-radius: 6px;
+}
+
+/* POPUP & overlay - ensure popup captures clicks and graph doesn't block it */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.78);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* high so popup is above graph */
+  pointer-events: auto;
+}
+
+.popup {
+  width: 75%;
+  max-height: 85%;
+  overflow-y: auto;
+  background: #111827;
+  color: #fff;
+  padding: 22px;
+  border-radius: 12px;
+  border: 2px solid #374151;
+  position: relative;
+  z-index: 10000;
+  pointer-events: auto;
+}
+
+.closeBtn {
+  float: right;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+/* INFO PANEL */
+.info-section {
+  margin-bottom: 16px;
+}
+
+.info-section h3 {
+  margin: 8px 0;
+}
+
+#dfsResult {
+  background: #071226;
+  padding: 10px;
+  border-radius: 6px;
+  color: #bfefff;
+}
+
+/* LISTS */
+#nodeList,
+#edgeList {
+  list-style: none;
+  padding-left: 8px;
+}
+
+#nodeList li,
+#edgeList li {
+  background: rgba(255,255,255,0.06);
+  padding: 6px 8px;
+  margin: 6px 0;
+  border-radius: 6px;
+}
+
+/* BUTTON */
+.info-section button {
+  padding: 8px 12px;
+  background: #1f6feb;
+  color: white;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.info-section button:hover {
+  background: #58a6ff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+  .main {
+    flex-direction: column;
+  }
+  .left, .right {
+    width: 100%;
+    height: 50vh;
+  }
+}

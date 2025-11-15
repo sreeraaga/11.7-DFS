@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DFS Visualizer</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <!-- added: html2canvas for capturing graph as images -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://unpkg.com/vis-network@9.1.2/dist/vis-network.min.js"></script>
+</head>
+
+<body>
+
+  <!-- TOP RIGHT MENU -->
+  <div class="top-menu">
+    <button onclick="openPopup('developed')">Developed By</button>
+    <button onclick="openPopup('learn')">Learn</button>
+    <button onclick="openPopup('help')">Help</button>
+    <button onclick="downloadReport()">Download</button>
+  </div>
+
+  <!-- POPUP WINDOW -->
+  <div id="popupOverlay" class="overlay" onclick="overlayClicked(event)">
+    <div class="popup" onclick="event.stopPropagation()">
+      <span class="closeBtn" onclick="closePopup()">×</span>
+      <div id="popupContent"></div>
+    </div>
+  </div>
+
+  <h1>DFS Visualizer</h1>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <input type="number" id="nodeCount" placeholder="Enter number of nodes" min="1" />
+    <button onclick="createNodes()">Create Nodes</button>
+    <button onclick="activateEdgeMode()">Create Edge</button>
+
+    <label for="graphType">Graph:</label>
+    <select id="graphType">
+      <option value="directed">Directed</option>
+      <option value="undirected">Undirected</option>
+    </select>
+
+    <label for="edgeWeight">Weight:</label>
+    <input id="edgeWeight" type="text" placeholder="1" style="width:80px" />
+
+    <button onclick="startDFS()">Run DFS</button>
+
+    <input type="file" id="importFile" onchange="importGraph(event)" />
+    <button onclick="exportGraph()">Export</button>
+
+    <span id="status" class="status">Status: Ready</span>
+  </div>
+
+  <!-- SPLIT SCREEN -->
+  <div class="main">
+    <div class="left">
+      <div id="graph"></div>
+    </div>
+
+    <div class="right">
+      <h2>Output & Info</h2>
+
+      <div class="info-section">
+        <h3>DFS Result</h3>
+        <div id="dfsResult">Not run yet</div>
+      </div>
+
+      <div class="info-section">
+        <h3>Nodes</h3>
+        <ul id="nodeList"></ul>
+      </div>
+
+      <div class="info-section">
+        <h3>Edges</h3>
+        <ul id="edgeList"></ul>
+      </div>
+
+      <div class="info-section">
+        <button onclick="centerGraph()">Center Graph</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
